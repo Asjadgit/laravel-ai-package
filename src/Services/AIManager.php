@@ -2,52 +2,38 @@
 
 namespace Asjad\LaravelAI\Services;
 
-use Illuminate\Support\Facades\Http;
-use Asjad\LaravelAI\Drivers\OpenAIProvider;
+use Asjad\LaravelAI\Contracts\AIProvider;
 use Asjad\LaravelAI\Drivers\MockProvider;
+use Asjad\LaravelAI\Drivers\OpenAIProvider;
+use InvalidArgumentException;
 
 class AIManager
 {
-    protected $driver;
+    protected AIProvider $driver;
 
     public function __construct()
     {
         $this->driver = $this->resolveDriver();
     }
 
-    protected function resolveDriver()
+    protected function resolveDriver(): AIProvider
     {
-        return match (config('ai.driver', 'openai')) {
+        $driver = config('ai.driver', 'openai');
+
+        return match ($driver) {
             'mock' => new MockProvider(),
-            default => new OpenAIProvider(),
+            'openai' => new OpenAIProvider(),
+            default => throw new InvalidArgumentException("AI driver [{$driver}] is not supported. Use openai or mock."),
         };
     }
 
-    public function chat(array $messages)
+    public function chat(array $messages): string
     {
         return $this->driver->chat($messages);
     }
 
-    public function stream(array $messages, callable $callback)
+    public function stream(array $messages, callable $callback): void
     {
-        $response = Http::withToken(config('ai.api_key'))
-            ->withOptions([
-                'stream' => true,
-            ])
-            ->post('https://api.openai.com/v1/chat/completions', [
-                'model' => config('ai.model', 'gpt-4o-mini'),
-                'messages' => $messages,
-                'stream' => true,
-            ]);
-
-        $body = $response->getBody();
-
-        while (!$body->eof()) {
-            $chunk = $body->read(1024);
-
-            if (!empty($chunk)) {
-                $callback($chunk);
-            }
-        }
+        $this->driver->stream($messages, $callback);
     }
 }

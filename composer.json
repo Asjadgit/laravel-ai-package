@@ -8,6 +8,11 @@
       "Asjad\\LaravelAI\\": "src/"
     }
   },
+  "autoload-dev": {
+    "psr-4": {
+      "Asjad\\LaravelAI\\Tests\\": "tests/"
+    }
+  },
   "extra": {
     "laravel": {
       "providers": [
@@ -19,5 +24,12 @@
   "php": "^8.1",
   "illuminate/support": ">=9.0",
   "illuminate/http": ">=9.0"
-}
+},
+  "require-dev": {
+    "orchestra/testbench": "^9.0|^10.0|^11.0",
+    "phpunit/phpunit": "^10.0|^11.0|^12.0"
+  },
+  "scripts": {
+    "test": "phpunit"
+  }
 }
