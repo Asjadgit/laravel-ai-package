@@ -23,7 +23,7 @@ The package is not on Packagist, so add the repository first:
 
 ```bash
 composer config repositories.laravel-ai-package vcs https://github.com/Asjadgit/laravel-ai-package
-composer require asjadgit/laravel-ai-package:^0.1
+composer require asjadgit/laravel-ai-package:^4.0
 ```
 
 Set these in your `.env`:
