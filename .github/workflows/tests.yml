@@ -1,0 +1,45 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Laravel ${{ matrix.laravel }}, PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        laravel: ['12', '13']
+        php: ['8.2', '8.3', '8.4', '8.5']
+        include:
+          - laravel: '12'
+            testbench: '10'
+          - laravel: '13'
+            testbench: '11'
+        exclude:
+          # Laravel 13 needs PHP 8.3.
+          - laravel: '13'
+            php: '8.2'
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      - run: composer validate --strict
+
+      - name: Install dependencies
+        run: composer update --with="orchestra/testbench:^${{ matrix.testbench }}.0" --no-interaction --no-progress --prefer-dist
+
+      - run: composer test
