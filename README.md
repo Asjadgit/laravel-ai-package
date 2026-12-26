@@ -13,8 +13,7 @@ Other providers, local models and tool calling are not supported yet.
 
 ## Requirements
 
-- PHP 8.1 or later
-- Laravel. The tests run on Laravel 12 and 13; other versions are not covered by them.
+- Laravel 12 with PHP 8.2 or later, or Laravel 13 with PHP 8.3 or later
 
 The package uses the `ai` config key and `config/ai.php`, as does the official `laravel/ai` package, so don't install both in one app.
 
@@ -24,7 +23,7 @@ The package is not on Packagist, so add the repository first:
 
 ```bash
 composer config repositories.laravel-ai-package vcs https://github.com/Asjadgit/laravel-ai-package
-composer require asjadgit/laravel-ai-package:dev-main
+composer require asjadgit/laravel-ai-package:^0.1
 ```
 
 Set these in your `.env`:
@@ -97,4 +96,4 @@ composer test
 
 ## License
 
-MIT
+Released under the [MIT License](LICENSE).
